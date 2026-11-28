@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kỷ Luật 21 Ngày - Karaoke Kinh & Quản Lý Ca Nhỏ</title>
+<style>
+  :root, body[data-theme="blue"] {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --hero-grad: linear-gradient(160deg, #ffffff 0%, #eef5ff 100%);
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --brand: #155eef;
+    --brand-soft: #eef4ff;
+    --brand-line: #c7d7fe;
+    --kara-bg: #fef08a;
+    --kara-line: #eab308;
+    --kara-ink: #713f12;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --ok-line: #86efac;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --bad-line: #fca5a5;
+    --radius: 16px;
+  }
+
+  body[data-theme="warm"] {
+    --bg: #fbf8f1;
+    --surface: #fffdf9;
+    --surface-2: #f7f2e7;
+    --hero-grad: linear-gradient(160deg, #fffdf9 0%, #fef3c7 100%);
+    --ink: #292524;
+    --ink-2: #57534e;
+    --muted: #78716c;
+    --line: #e7e0d2;
+    --brand: #b45309;
+    --brand-soft: #fef3c7;
+    --brand-line: #fde68a;
+    --kara-bg: #fde047;
+    --kara-line: #d97706;
+    --kara-ink: #451a03;
+  }
+
+  body[data-theme="jade"] {
+    --bg: #f2f9f6;
+    --surface: #ffffff;
+    --surface-2: #f4fbf8;
+    --hero-grad: linear-gradient(160deg, #ffffff 0%, #dcfce7 100%);
+    --ink: #0f2922;
+    --ink-2: #3b5950;
+    --muted: #5c7a70;
+    --line: #d5ebe2;
+    --brand: #0f766e;
+    --brand-soft: #ccfbf1;
+    --brand-line: #99f6e4;
+    --kara-bg: #bbf7d0;
+    --kara-line: #16a34a;
+    --kara-ink: #052e16;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    padding: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .app {
+    max-width: 540px;
+    margin: 0 auto;
+    padding-bottom: 48px;
+  }
+
+  .hero {
+    background: var(--hero-grad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .theme-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 3px 6px;
+    border-radius: 999px;
+  }
+
+  .t-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 23, 42, 0.2);
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .t-dot.active {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+
+  .pill-cycle {
+    background: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .mantra {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #92400e;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 5px;
+    text-align: center;
+  }
+
+  .kpi-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--brand);
+  }
+
+  .kpi-num.pos { color: var(--ok); }
+  .kpi-num.neg { color: var(--bad); }
+
+  .kpi-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .meter {
+    margin-top: 11px;
+    height: 7px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brand), #16a34a);
+    transition: width 0.25s ease;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .card-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .day-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+  }
+
+  .day-bar strong {
+    display: block;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .day-bar small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .ritual-box {
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .ritual-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ritual-clock {
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .ritual-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  button, select, input, textarea {
+    font-family: inherit;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  select, input[type="text"], input[type="number"], textarea {
+    padding: 7px 9px;
+  }
+
+  button {
+    padding: 7px 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  .btn-speak {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+  }
+
+  .btn-soft {
+    background: var(--surface-2);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .btn-danger {
+    background: var(--bad-bg);
+    border-color: var(--bad-line);
+    color: var(--bad);
+  }
+
+  .btn-xs {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 7px;
+  }
+
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .rule-item.done {
+    background: #f0fdf4;
+    border-color: var(--ok-line);
+  }
+
+  .rule-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    flex-shrink: 0;
+  }
+
+  .rule-name {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .rule-desc {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .score-panel.hidden {
+    display: none;
+  }
+
+  .cfg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .cfg-grid label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+  }
+
+  .cfg-grid input {
+    width: 100%;
+    font-weight: 800;
+  }
+
+  .session-card {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 11px;
+    margin-bottom: 11px;
+    background: var(--surface);
+  }
+
+  .session-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .session-title strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  .session-title span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .session-count-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .session-count-wrap select {
+    padding: 4px 7px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .sub-shift-row {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 7px;
+  }
+
+  .sub-shift-top {
+    display: grid;
+    grid-template-columns: 64px 1fr 88px;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .sub-shift-lbl {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .shift-num {
+    width: 100%;
+    text-align: right;
+    font-weight: 800;
+    padding: 6px 8px;
+  }
+
+  .shift-tag {
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px;
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
+  .shift-tag.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
+  .shift-tag.warn { background: var(--warn-bg); color: var(--warn); border-color: #fde68a; }
+  .shift-tag.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+
+  .shift-quick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .shift-alert {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .shift-btns {
+    display: flex;
+    gap: 4px;
+  }
+
+  .session-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .shift-chant-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .shift-chant-controls {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .shift-chant-controls select {
+    flex: 1;
+    min-width: 140px;
+    font-size: 12px;
+    padding: 5px 7px;
+    font-weight: 600;
+  }
+
+  .kara-box {
+    margin-top: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 9px;
+    max-height: 155px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+
+  .kara-line {
+    padding: 4px 7px;
+    margin-bottom: 3px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .kara-line:hover {
+    background: rgba(15, 23, 42, 0.04);
+  }
+
+  .kara-line:last-child {
+    margin-bottom: 0;
+  }
+
+  .kara-line.spoken {
+    color: var(--ink);
+    opacity: 0.78;
+  }
+
+  .kara-line.active {
+    background: var(--kara-bg);
+    color: var(--kara-ink);
+    font-weight: 700;
+    border-left-color: var(--kara-line);
+    transform: translateX(2px);
+  }
+
+  .shift-chant-edit {
+    display: none;
+    margin-top: 7px;
+  }
+
+  .shift-chant-edit textarea {
+    width: 100%;
+    min-height: 92px;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+
+  .day-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .note-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .note-box input {
+    flex: 1;
+  }
+
+  .day-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .week-block {
+    margin-bottom: 10px;
+  }
+
+  .week-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .week-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 2px;
+  }
+
+  .cell.selected {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+
+  .cell.ok { background: var(--ok-bg); border-color: #4ade80; color: #14532d; }
+  .cell.warn { background: var(--warn-bg); border-color: #fbbf24; color: #78350f; }
+  .cell.bad { background: var(--bad-bg); border-color: #f87171; color: #7f1d1d; }
+
+  .cell small {
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .tool-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .profile-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .profile-row label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+  }
+
+  .profile-row input, .profile-row select {
+    width: 100%;
+  }
+
+  .env-bar {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px dashed var(--line);
+    font-size: 11px;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .drawer {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .drawer textarea {
+    width: 100%;
+    height: 84px;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  details.guide-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  details.guide-box summary {
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .guide-content {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  .guide-content ul {
+    margin: 6px 0 10px 18px;
+    padding: 0;
+  }
+
+  .guide-content li {
+    margin-bottom: 5px;
+  }
+
+  .guide-contact {
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body data-theme="blue">
+<div class="app">
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-top">
+      <h1 class="hero-title">Kỷ Luật 21 Ngày</h1>
+      <div class="hero-right">
+        <div class="theme-dots" title="Đổi tông nền sáng">
+          <button type="button" class="t-dot" id="th_blue" style="background:#dbeafe;" onclick="setTheme('blue')" title="Sáng Xanh"></button>
+          <button type="button" class="t-dot" id="th_warm" style="background:#fef3c7;" onclick="setTheme('warm')" title="Kem Ấm"></button>
+          <button type="button" class="t-dot" id="th_jade" style="background:#ccfbf1;" onclick="setTheme('jade')" title="Ngọc Tĩnh"></button>
+        </div>
+        <span class="pill-cycle" id="cycleBadge">Chu kỳ #1</span>
+      </div>
+    </div>
+    <div class="mantra" id="mantraBox">"Đúng – Đủ – Đều: Thắng ít là thắng, còn hơn thua nhiều."</div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-num" id="kpiDone">0/21</div>
+        <div class="kpi-label">Ngày chuẩn</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiStreak">0</div>
+        <div class="kpi-label">Chuỗi đều</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiMorning">0</div>
+        <div class="kpi-label">Sáng kinh</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiSum">0</div>
+        <div class="kpi-label">Tổng 21 ngày</div>
+      </div>
+    </div>
+
+    <div class="meter">
+      <div class="meter-fill" id="meterFill"></div>
+    </div>
+  </header>
+
+  <!-- Daily Ritual & 4 Rules -->
+  <section class="card">
+    <div class="day-bar">
+      <button class="btn-soft" onclick="stepDay(-1)">◀ Trước</button>
+      <div>
+        <strong id="dayHeading">Ngày 1 / 21</strong>
+        <small id="daySub">Chưa ghi nhận giờ đọc kinh sáng</small>
+      </div>
+      <button class="btn-soft" onclick="stepDay(1)">Sau ▶</button>
+    </div>
+
+    <div class="ritual-box">
+      <div class="ritual-top">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--ink-2);">Đồng hồ tĩnh tâm buổi sáng</div>
+          <div class="ritual-clock" id="clockView">10:00</div>
+        </div>
+        <div class="ritual-controls">
+          <select id="clockMins" onchange="resetClock()">
+            <option value="5">5p</option>
+            <option value="10" selected>10p</option>
+            <option value="15">15p</option>
+            <option value="20">20p</option>
+          </select>
+          <button class="btn-primary" id="clockStartBtn" onclick="toggleClock()">Bắt đầu</button>
+          <button class="btn-soft" onclick="resetClock()">Đặt lại</button>
+          <select id="globalRateSelect" title="Tốc độ loa" onchange="changeSpeechRate(this.value)">
+            <option value="0.8">Loa 0.8x</option>
+            <option value="0.95" selected>Loa 0.95x</option>
+            <option value="1.1">Loa 1.1x</option>
+          </select>
+          <button type="button" class="btn-soft" onclick="stopSpeak()">Tắt loa</button>
+        </div>
+      </div>
+      <div style="margin-top:6px;font-size:11px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span id="loaStatus">Chạm vào dòng bất kỳ trong khung karaoke để loa đọc ngay từ dòng đó</span>
+        <button type="button" class="btn-soft btn-xs" onclick="markMorningDoneNow()">Xác nhận xong sáng</button>
+      </div>
+    </div>
+
+    <div id="rulesList"></div>
+  </section>
+
+  <!-- Sessions (Morning / Noon / Evening) with 1..5 Sub-shifts + Karaoke -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">Sáng – Trưa – Tối & Ca nhỏ (Ngày <span id="shiftDayNo">1</span>)</h2>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn-soft btn-xs" id="toggleScoreBtn" onclick="toggleScorePanel()">Ẩn/Hiện điểm ca</button>
+      </div>
+    </div>
+
+    <div class="score-panel" id="scorePanel">
+      <div class="cfg-grid">
+        <div>
+          <label>Target chuẩn mỗi ca (+)</label>
+          <input type="number" id="cfgTarget" value="100" oninput="updateConfig()">
+        </div>
+        <div>
+          <label>Giới hạn chốt âm (-)</label>
+          <input type="number" id="cfgStop" value="500" oninput="updateConfig()">
+        </div>
+      </div>
+    </div>
+
+    <div id="sessionsContainer"></div>
+
+    <div class="score-panel" id="scoreSummaryPanel">
+      <div class="day-summary">
+        <span>Tổng kết Ngày <span id="sumDayNo">1</span>:</span>
+        <span id="sumDayVal">0 / Mục tiêu 900</span>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <input type="text" id="dayNoteInput" placeholder="Ghi chú ngắn trong ngày (tâm trạng, mốc dừng ca, bài học)..." oninput="updateNote()">
+    </div>
+
+    <div class="day-actions">
+      <button class="btn-danger" onclick="flagBadDay()">Đánh dấu phạm quy (Đỏ)</button>
+      <button class="btn-soft" onclick="resetSelectedDay()">Xóa dữ liệu ngày này</button>
+    </div>
+  </section>
+
+  <!-- 21-Day Map -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">Bản đồ 21 ngày</h2>
+      <span class="card-sub">Chạm ô để chọn ngày</span>
+    </div>
+
+    <div id="weeksContainer"></div>
+
+    <div class="legend">
+      <span><i class="swatch" style="background:#4ade80;"></i>Đạt chuẩn</span>
+      <span><i class="swatch" style="background:#fbbf24;"></i>Chưa đủ</span>
+      <span><i class="swatch" style="background:#f87171;"></i>Phạm quy</span>
+      <span><i class="swatch" style="background:#e2e8f0;"></i>Trống</span>
+    </div>
+
+    <div class="tool-row">
+      <button class="btn-soft" onclick="copyReport()">Sao chép báo cáo</button>
+      <button class="btn-soft" onclick="toggleDrawer('backupDrawer')">Sao lưu / Khôi phục</button>
+      <button class="btn-soft" onclick="toggleDrawer('profileDrawer')">Dấu sâu & Lưu trữ</button>
+      <button class="btn-danger" onclick="newCycle()">Chu kỳ 21 ngày mới</button>
+    </div>
+
+    <div class="drawer" id="backupDrawer">
+      <textarea id="jsonBox" placeholder="Dán mã JSON để khôi phục chuỗi 21 ngày của bạn..."></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="exportJson()">Lấy mã JSON hiện tại</button>
+        <button class="btn-soft" onclick="importJson()">Khôi phục từ JSON</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="profileDrawer">
+      <div class="profile-row">
+        <div>
+          <label>Dấu sâu / Mã hồ sơ riêng</label>
+          <input type="text" id="profileInput" onchange="switchProfile()">
+        </div>
+        <div>
+          <label>Chế độ lưu dữ liệu</label>
+          <select id="modeSelect" onchange="switchMode()">
+            <option value="auto">Tự động (TG Cloud + Máy)</option>
+            <option value="local">Chỉ lưu trên máy này</option>
+            <option value="session">Tạm thời (Không lưu lâu dài)</option>
+          </select>
+        </div>
+      </div>
+      <div class="env-bar">
+        <span id="envStatus">Đang khởi tạo...</span>
+        <button class="btn-soft btn-xs" onclick="newDeviceProfile()">Đổi mã máy mới</button>
+      </div>
+      <div style="margin-top:6px;font-size:11px;color:var(--muted);">
+        Lưu ý: Mỗi trình duyệt (Chrome, Zalo, Telegram) lưu bộ nhớ riêng. Khi chuyển app/máy, hãy dùng <strong>Lấy mã JSON hiện tại</strong> để mang chuỗi 21 ngày sang nơi khác.
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible User Guide -->
+  <details class="guide-box">
+    <summary>
+      <span>Hướng dẫn sử dụng nhanh (30 giây)</span>
+      <span style="font-size:11px;color:var(--muted);">Bấm để mở/thu gọn</span>
+    </summary>
+    <div class="guide-content">
+      <ul>
+        <li><strong>Chia ca nhỏ 1–5 ca mỗi buổi:</strong> Ở mỗi buổi (Sáng – Trưa – Tối), chọn số ca nhỏ (1 đến 5 ca) để chia nhỏ mục tiêu, mặc định mỗi ca chuẩn <strong>+100</strong> và chốt âm <strong>-500</strong>.</li>
+        <li><strong>Karaoke chạm dòng nào đọc dòng đó:</strong> Bấm <em>🔊 Karaoke</em> hoặc chạm thẳng vào dòng bất kỳ để loa đọc bắt đầu từ dòng đó và tự cuộn theo. Nếu webview không phát loa, hãy mở bằng <strong>Chrome</strong>.</li>
+        <li><strong>Tự động tích chốt:</strong> Xong tĩnh tâm sáng tự tích mục 1; nhập đủ tất cả ca đang mở của cả 3 buổi tự tích mục 4.</li>
+        <li><strong>Giữ chuỗi khi đổi thiết bị:</strong> Vào <em>Sao lưu / Khôi phục</em> lấy mã JSON hoặc đặt <em>Dấu sâu / Mã hồ sơ riêng</em> rõ ràng.</li>
+      </ul>
+      <div class="guide-contact">
+        Hỗ trợ & cộng đồng: Telegram <strong>@sohoc_thanbi</strong> • Email: <strong>ghepsotunhien@gmail.com</strong>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+  const KEY_PREFIX = "kl21_full_v3_";
+  const DEVICE_ID_KEY = "kl21_full_device_id";
+  const SAVE_MODE_KEY = "kl21_full_save_mode";
+  const THEME_KEY = "kl21_full_theme";
+
+  const CHANT_LIBRARY = {
+    morning_wake: {
+      label: "Kệ thức dậy & Tĩnh tâm sáng",
+      text: `Thức dậy miệng mỉm cười,
+Hăm bốn giờ tinh khôi.
+Xin nguyện sống trọn vẹn,
+Mắt thương nhìn cuộc đời.
+Pháp thân tỏa sáng buổi ban mai,
+Tĩnh tọa lòng an miệng mỉm cười.
+Ngày mới nguyện đi trong tỉnh thức,
+Mặt trời trí tuệ rạng muôn nơi.`
+    },
+    morning_vow: {
+      label: "Phát nguyện sáng suốt & Giữ ranh giới",
+      text: `Nam mô Bổn Sư Thích Ca Mâu Ni Phật.
+Xin cho con có đủ tỉnh giác sống trọn một ngày với những niệm lành.
+Nguyện giữ đúng kỷ luật, đúng ranh giới, đúng nhịp đã đặt ra.
+Thắng ít mà giữ được tâm là thắng.
+Được nhiều mà mất tự chủ là thua.`
+    },
+    keep_pace_no_chase: {
+      label: "Giữ nhịp tỉnh táo – Không gỡ",
+      text: `Không vội vàng khi thấy cơ hội.
+Không cay cú khi vừa lỡ một nhịp.
+Đúng kế hoạch thì bước, lệch ranh giới thì dừng.
+Giữ được cái đầu lạnh là giữ được cuộc chơi.`
+    },
+    cool_down_drawdown: {
+      label: "Hạ hỏa khi đang âm / Lỡ nhịp",
+      text: `Thở sâu một nhịp, thả lỏng vai và hàm.
+Thua một ca không làm hỏng cả hành trình.
+Cố gỡ lúc tâm đang nóng chỉ làm nhịp rối thêm.
+Dừng lại nghỉ ngơi, chờ tâm yên rồi mới xét tiếp.`
+    },
+    noon_calm: {
+      label: "Tĩnh tâm giữa ngày (Buổi Trưa)",
+      text: `Dừng lại một phút giữa ngày.
+Thở vào biết tâm đang động hay tĩnh.
+Thở ra buông bớt vội vã và hơn thua.
+Chạm mục tiêu dừng là dừng.
+Chạm ngưỡng chốt âm là nghỉ.
+Tâm chưa an thì chưa bước tiếp.`
+    },
+    evening_gratitude: {
+      label: "Lắng lòng & Tri ân cuối ngày (Buổi Tối)",
+      text: `Một ngày khép lại, lòng lắng xuống như mặt hồ yên.
+Biết ơn những gì đã giữ được đúng kỷ luật.
+Nhận diện thẳng thắn những chỗ còn thiếu sót mà không tự trách móc.
+Buông hết lo âu, an nghỉ trọn vẹn để ngày mai khởi đầu tinh khôi.`
+    },
+    mindful_body_breath: {
+      label: "Quán chiếu hơi thở & Thân tâm",
+      text: `Biết mình đang hít vào nhẹ nhàng.
+Biết mình đang thở ra khoan thai.
+Cảm nhận sự vững chãi của đôi chân trên mặt đất.
+An trú trong hiện tại, không kéo ngày cũ về làm nặng lòng.`
+    },
+    catholic_morning: {
+      label: "Lời phó dâng & Khởi đầu ngày mới",
+      text: `Lạy Chúa, con xin dâng ngày mới này trong tay Ngài.
+Dâng mọi suy nghĩ, lời nói và việc làm hôm nay.
+Xin ban cho con lòng khiêm tốn, sự tỉnh táo và bình an.
+Giữ trọn điều thiện và sống đúng bổn phận.`
+    }
+  };
+
+  const MANTRAS = [
+    "Đúng – Đủ – Đều: Thắng ít là thắng, còn hơn thua nhiều.",
+    "Chia nhỏ ca (mặc định +100/ca, chốt âm -500) để giữ nhịp nhẹ nhàng.",
+    "Đạt target ca là nghỉ ngay – không cố thêm một nhịp nào.",
+    "Chạm chốt âm là dừng hẳn, giữ vốn cho nhịp sau.",
+    "Không vào lệnh khi tâm đang vội hoặc muốn gỡ.",
+    "Một ngày lỡ nhịp không sao, quay lại kỷ luật ngay lập tức."
+  ];
+
+  const RULES = [
+    { id: "morning", name: "1. Đọc kinh & tĩnh tâm buổi sáng", desc: "Tự tích khi xác nhận xong sáng hoặc hết đồng hồ" },
+    { id: "rule", name: "2. Tuân thủ đúng quy tắc & công thức", desc: "Không phá lệ, không bẻ lái theo cảm xúc nhất thời" },
+    { id: "stop", name: "3. Dừng đúng target ca / chốt âm", desc: "Chạm mốc mỗi ca là nghỉ đúng ranh giới, không cố thêm" },
+    { id: "review", name: "4. Điền đủ tổng kết các ca cuối ngày", desc: "Tự tích khi nhập đủ các ca đang mở của 3 buổi" }
+  ];
+
+  const SESSIONS = [
+    { id: "morning", name: "Buổi Sáng", sub: "1–5 ca nhỏ • Kinh & Karaoke sáng", defaultPreset: "morning_wake" },
+    { id: "noon", name: "Buổi Trưa", sub: "1–5 ca nhỏ • Giữ nhịp giữa ngày", defaultPreset: "noon_calm" },
+    { id: "evening", name: "Buổi Tối", sub: "1–5 ca nhỏ • Lắng lòng cuối ngày", defaultPreset: "evening_gratitude" }
+  ];
+
+  let memStore = {};
+  let clockSec = 10 * 60;
+  let clockTimer = null;
+  let mantraIdx = 0;
+  let activeSpeakingSession = null;
+  let activeKaraLineIdx = -1;
+  let speakSessionToken = 0;
+  let editingSessionId = null;
+  let currentTheme = "blue";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applySavedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved && ["blue", "warm", "jade"].includes(saved)) currentTheme = saved;
+    } catch (e) {}
+    setTheme(currentTheme, false);
+  }
+
+  function setTheme(name, save = true) {
+    currentTheme = name;
+    document.body.setAttribute("data-theme", name);
+    ["blue", "warm", "jade"].forEach(t => {
+      const btn = document.getElementById(`th_${t}`);
+      if (btn) btn.classList.toggle("active", t === name);
+    });
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, name); } catch (e) {}
+    }
+  }
+
+  function detectTgUser() {
+    try {
+      const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
+      if (u && u.id) {
+        const suffix = u.username ? `${u.id}_${u.username}` : `${u.id}`;
+        return { key: `tg_${suffix}`, label: `TG @${u.username || u.id}` };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function supportsTgCloud() {
+    try {
+      return Boolean(window.Telegram?.WebApp?.CloudStorage);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getDeviceProfile(reset = false) {
+    try {
+      let existing = reset ? "" : (localStorage.getItem(DEVICE_ID_KEY) || "");
+      if (!existing) {
+        existing = `pro_${Math.random().toString(36).slice(2, 7)}_${Date.now().toString(36).slice(-4)}`;
+        localStorage.setItem(DEVICE_ID_KEY, existing);
+      }
+      return existing;
+    } catch (e) {
+      return "pro_guest_temp";
+    }
+  }
+
+  let profileKey = "";
+  let saveMode = "auto";
+  let data = null;
+
+  function initProfile() {
+    try {
+      saveMode = localStorage.getItem(SAVE_MODE_KEY) || "auto";
+    } catch (e) {
+      saveMode = "auto";
+    }
+    const tg = detectTgUser();
+    profileKey = tg ? tg.key : getDeviceProfile(false);
+  }
+
+  function defaultSessionChants() {
+    return {
+      morning: { mode: "morning_wake", custom: CHANT_LIBRARY.morning_wake.text },
+      noon: { mode: "noon_calm", custom: CHANT_LIBRARY.noon_calm.text },
+      evening: { mode: "evening_gratitude", custom: CHANT_LIBRARY.evening_gratitude.text }
+    };
+  }
+
+  function emptyDaySessions() {
+    return {
+      morning: ["", "", "", "", ""],
+      noon: ["", "", "", "", ""],
+      evening: ["", "", "", "", ""]
+    };
+  }
+
+  function freshData() {
+    const days = {};
+    for (let d = 1; d <= 21; d++) {
+      days[d] = {
+        rules: {},
+        sessions: emptyDaySessions(),
+        note: "",
+        bad: false,
+        morningAt: ""
+      };
+    }
+    return {
+      cycle: 1,
+      day: 1,
+      target: 100,
+      stopLoss: 500,
+      speechRate: 0.95,
+      hideScores: false,
+      shiftCounts: { morning: 3, noon: 3, evening: 3 },
+      sessionChants: defaultSessionChants(),
+      days
+    };
+  }
+
+  function cleanData(raw) {
+    if (!raw || !raw.days) return freshData();
+    if (raw.target === undefined) raw.target = 100;
+    if (raw.stopLoss === undefined) raw.stopLoss = 500;
+    if (!raw.speechRate) raw.speechRate = 0.95;
+    if (raw.hideScores === undefined) raw.hideScores = false;
+    if (!raw.shiftCounts) raw.shiftCounts = { morning: 3, noon: 3, evening: 3 };
+    SESSIONS.forEach(s => {
+      const c = Number(raw.shiftCounts[s.id]);
+      raw.shiftCounts[s.id] = (c >= 1 && c <= 5) ? c : 3;
+    });
+
+    if (!raw.sessionChants) raw.sessionChants = defaultSessionChants();
+    SESSIONS.forEach(s => {
+      if (!raw.sessionChants[s.id]) {
+        raw.sessionChants[s.id] = { mode: s.defaultPreset, custom: CHANT_LIBRARY[s.defaultPreset].text };
+      }
+    });
+
+    for (let d = 1; d <= 21; d++) {
+      if (!raw.days[d]) {
+        raw.days[d] = { rules: {}, sessions: emptyDaySessions(), note: "", bad: false, morningAt: "" };
+      }
+      if (!raw.days[d].sessions) raw.days[d].sessions = emptyDaySessions();
+      SESSIONS.forEach(s => {
+        if (!Array.isArray(raw.days[d].sessions[s.id])) {
+          raw.days[d].sessions[s.id] = ["", "", "", "", ""];
+        } else {
+          while (raw.days[d].sessions[s.id].length < 5) raw.days[d].sessions[s.id].push("");
+        }
+      });
+    }
+    return raw;
+  }
+
+  function storageKey() {
+    return KEY_PREFIX + profileKey.replace(/[^a-zA-Z0-9_-]/g, "_");
+  }
+
+  function loadData() {
+    const k = storageKey();
+    if (saveMode === "session") return cleanData(memStore[k] || null);
+    try {
+      const txt = localStorage.getItem(k);
+      return cleanData(txt ? JSON.parse(txt) : null);
+    } catch (e) {
+      return cleanData(memStore[k] || null);
+    }
+  }
+
+  function persistData() {
+    const k = storageKey();
+    const json = JSON.stringify(data);
+    memStore[k] = JSON.parse(json);
+
+    if (saveMode === "session") {
+      setEnvText("Đang dùng chế độ Tạm thời (không lưu lâu dài)");
+      return;
+    }
+
+    try {
+      localStorage.setItem(k, json);
+    } catch (e) {}
+
+    if (saveMode === "auto" && supportsTgCloud()) {
+      try {
+        window.Telegram.WebApp.CloudStorage.setItem(k, json, (err) => {
+          if (!err) setEnvText("Đã lưu riêng trên Máy + Telegram Cloud");
+        });
+      } catch (e) {}
+    }
+  }
+
+  function pullTgCloud() {
+    if (saveMode === "auto" && supportsTgCloud()) {
+      const k = storageKey();
+      try {
+        window.Telegram.WebApp.CloudStorage.getItem(k, (err, val) => {
+          if (!err && val) {
+            try {
+              data = cleanData(JSON.parse(val));
+              try { localStorage.setItem(k, JSON.stringify(data)); } catch (e) {}
+              renderAll();
+              setEnvText("Đã đồng bộ từ Telegram Cloud riêng");
+            } catch (e) {}
+          }
+        });
+      } catch (e) {}
+    }
+  }
+
+  function setEnvText(msg) {
+    const tg = detectTgUser();
+    const who = tg ? tg.label : "Trình duyệt / Webview";
+    const modeLabel = saveMode === "auto"
+      ? (supportsTgCloud() ? "TG Cloud + Máy" : "Máy (localStorage)")
+      : saveMode === "local"
+      ? "Chỉ trên máy"
+      : "Tạm thời";
+    document.getElementById("envStatus").textContent = msg || `${who} • Lưu: ${modeLabel}`;
+  }
+
+  function switchProfile() {
+    stopSpeak();
+    const v = document.getElementById("profileInput").value.trim();
+    if (!v) return;
+    profileKey = v;
+    data = loadData();
+    pullTgCloud();
+    setEnvText();
+    renderAll();
+  }
+
+  function switchMode() {
+    saveMode = document.getElementById("modeSelect").value;
+    if (saveMode !== "session") {
+      try { localStorage.setItem(SAVE_MODE_KEY, saveMode); } catch (e) {}
+    }
+    data = loadData();
+    persistData();
+    pullTgCloud();
+    setEnvText();
+    renderAll();
+  }
+
+  function newDeviceProfile() {
+    stopSpeak();
+    profileKey = getDeviceProfile(true);
+    document.getElementById("profileInput").value = profileKey;
+    data = loadData();
+    setEnvText("Đã tạo mã dấu sâu mới cho thiết bị này");
+    renderAll();
+  }
+
+  function toggleScorePanel() {
+    data.hideScores = !data.hideScores;
+    persistData();
+    renderScoreVisibility();
+  }
+
+  function renderScoreVisibility() {
+    const hidden = Boolean(data.hideScores);
+    document.getElementById("scorePanel").classList.toggle("hidden", hidden);
+    document.getElementById("scoreSummaryPanel").classList.toggle("hidden", hidden);
+    document.querySelectorAll(".session-score-part").forEach(el => {
+      el.style.display = hidden ? "none" : "";
+    });
+    const btn = document.getElementById("toggleScoreBtn");
+    if (btn) btn.textContent = hidden ? "Hiện điểm ca" : "Ẩn điểm ca";
+  }
+
+  /* Karaoke Line Highlight + Tap-to-Start Line + TTS */
+  function getSessionChantText(sessionId) {
+    const sc = data.sessionChants[sessionId];
+    if (!sc) return "";
+    if (sc.mode === "custom") return sc.custom || "";
+    return CHANT_LIBRARY[sc.mode]?.text || "";
+  }
+
+  function getSessionChantLines(sessionId) {
+    return getSessionChantText(sessionId)
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean);
+  }
+
+  function changeSessionChantMode(sessionId, mode) {
+    stopSpeak();
+    const sc = data.sessionChants[sessionId];
+    sc.mode = mode;
+    if (mode !== "custom" && CHANT_LIBRARY[mode]) {
+      sc.custom = CHANT_LIBRARY[mode].text;
+    }
+    persistData();
+    renderSessions();
+  }
+
+  function toggleSessionChantEdit(sessionId) {
+    editingSessionId = editingSessionId === sessionId ? null : sessionId;
+    renderSessions();
+  }
+
+  function saveSessionCustomChant(sessionId) {
+    stopSpeak();
+    const ta = document.getElementById(`scEditArea_${sessionId}`);
+    if (!ta) return;
+    data.sessionChants[sessionId].mode = "custom";
+    data.sessionChants[sessionId].custom = ta.value.trim();
+    editingSessionId = null;
+    persistData();
+    renderSessions();
+  }
+
+  function changeSpeechRate(val) {
+    data.speechRate = parseFloat(val) || 0.95;
+    persistData();
+  }
+
+  function pickVietnameseVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => /vi/i.test(v.lang)) || voices.find(v => /vietnam/i.test(v.name)) || null;
+  }
+
+  function highlightKaraLine(sessionId, lineIdx) {
+    activeKaraLineIdx = lineIdx;
+    const box = document.getElementById(`karaBox_${sessionId}`);
+    if (!box) return;
+    const lineEls = box.querySelectorAll(".kara-line");
+    lineEls.forEach((el, i) => {
+      el.classList.remove("active", "spoken");
+      if (i === lineIdx) {
+        el.classList.add("active");
+        const elTop = el.offsetTop - box.offsetTop;
+        const targetScroll = elTop - (box.clientHeight / 2) + (el.clientHeight / 2);
+        box.scrollTop = Math.max(0, targetScroll);
+      } else if (i < lineIdx) {
+        el.classList.add("spoken");
+      }
+    });
+  }
+
+  function speakSessionChant(sessionId, startLine = 0) {
+    if (!("speechSynthesis" in window)) {
+      document.getElementById("loaStatus").textContent =
+        "Webview này không hỗ trợ loa — hãy bấm mở liên kết bằng Chrome.";
+      return;
+    }
+
+    if (activeSpeakingSession === sessionId && startLine === 0 && window.speechSynthesis.speaking) {
+      stopSpeak();
+      return;
+    }
+
+    const lines = getSessionChantLines(sessionId);
+    if (!lines.length) return;
+    const safeStart = Math.max(0, Math.min(startLine, lines.length - 1));
+    const sObj = SESSIONS.find(x => x.id === sessionId);
+
+    speakSessionToken++;
+    const myToken = speakSessionToken;
+    activeSpeakingSession = sessionId;
+    activeKaraLineIdx = safeStart;
+
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    renderSessions();
+    highlightKaraLine(sessionId, safeStart);
+
+    const vnVoice = pickVietnameseVoice();
+    const rate = Number(data.speechRate) || 0.95;
+
+    function speakLineAt(i) {
+      if (myToken !== speakSessionToken || activeSpeakingSession !== sessionId) return;
+      if (i >= lines.length) {
+        activeSpeakingSession = null;
+        activeKaraLineIdx = -1;
+        document.getElementById("loaStatus").textContent = `Đã đọc xong ${sObj ? sObj.name : sessionId}`;
+        renderSessions();
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(lines[i]);
+      if (vnVoice) utter.voice = vnVoice;
+      utter.lang = "vi-VN";
+      utter.rate = rate;
+
+      utter.onstart = () => {
+        if (myToken !== speakSessionToken) return;
+        highlightKaraLine(sessionId, i);
+        document.getElementById("loaStatus").textContent =
+          `Karaoke ${sObj ? sObj.name : sessionId}: dòng ${i + 1}/${lines.length} (chạm dòng khác để nhảy)`;
+      };
+
+      utter.onend = () => {
+        if (myToken !== speakSessionToken) return;
+        speakLineAt(i + 1);
+      };
+
+      utter.onerror = () => {
+        if (myToken !== speakSessionToken) return;
+        activeSpeakingSession = null;
+        activeKaraLineIdx = -1;
+        document.getElementById("loaStatus").textContent =
+          "Không phát được loa trong webview này — hãy mở bằng Chrome để nghe rõ.";
+        renderSessions();
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        activeSpeakingSession = null;
+        activeKaraLineIdx = -1;
+        document.getElementById("loaStatus").textContent =
+          "Không gọi được loa — hãy thử mở bằng Chrome.";
+        renderSessions();
+      }
+    }
+
+    speakLineAt(safeStart);
+  }
+
+  function stopSpeak() {
+    speakSessionToken++;
+    activeSpeakingSession = null;
+    activeKaraLineIdx = -1;
+    try {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+    const st = document.getElementById("loaStatus");
+    if (st) st.textContent = "Đã tắt loa";
+    if (data) renderSessions();
+  }
+
+  /* Morning Timer & Bell */
+  function ringSoftBell() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(528, ctx.currentTime);
+      gain.gain.setValueAtTime(0.22, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.6);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.6);
+    } catch (e) {}
+  }
+
+  function renderClock() {
+    const m = String(Math.floor(clockSec / 60)).padStart(2, "0");
+    const s = String(clockSec % 60).padStart(2, "0");
+    document.getElementById("clockView").textContent = `${m}:${s}`;
+  }
+
+  function toggleClock() {
+    const btn = document.getElementById("clockStartBtn");
+    if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+      btn.textContent = "Tiếp tục";
+      return;
+    }
+    btn.textContent = "Tạm dừng";
+    clockTimer = setInterval(() => {
+      if (clockSec > 0) {
+        clockSec--;
+        renderClock();
+      } else {
+        clearInterval(clockTimer);
+        clockTimer = null;
+        btn.textContent = "Xong";
+        ringSoftBell();
+        markMorningDoneNow();
+      }
+    }, 1000);
+  }
+
+  function resetClock() {
+    if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+    const mins = parseInt(document.getElementById("clockMins").value, 10) || 10;
+    clockSec = mins * 60;
+    document.getElementById("clockStartBtn").textContent = "Bắt đầu";
+    renderClock();
+  }
+
+  function markMorningDoneNow() {
+    const cur = data.days[data.day];
+    cur.bad = false;
+    cur.rules.morning = true;
+    if (!cur.morningAt) {
+      cur.morningAt = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+    persistData();
+    renderAll();
+  }
+
+  /* Sub-shift & Session Totals */
+  function getActiveSubShiftCount(sessionId) {
+    const c = Number(data.shiftCounts?.[sessionId]);
+    return (c >= 1 && c <= 5) ? c : 3;
+  }
+
+  function changeSessionShiftCount(sessionId, countStr) {
+    const n = parseInt(countStr, 10);
+    data.shiftCounts[sessionId] = (n >= 1 && n <= 5) ? n : 3;
+    syncAutoReviewRule(data.days[data.day]);
+    persistData();
+    renderRulesList();
+    renderSessions();
+    renderMapAndKpi();
+  }
+
+  function calcSessionStats(dObj, sessionId) {
+    const countOpen = getActiveSubShiftCount(sessionId);
+    const arr = dObj.sessions?.[sessionId] || ["", "", "", "", ""];
+    let sum = 0;
+    let entered = 0;
+    let openEntered = 0;
+
+    for (let i = 0; i < 5; i++) {
+      const raw = arr[i];
+      if (raw !== "" && raw !== null && raw !== undefined && !isNaN(Number(raw))) {
+        sum += Number(raw);
+        entered++;
+        if (i < countOpen) openEntered++;
+      }
+    }
+    return { sum, entered, countOpen, openEntered };
+  }
+
+  function daySum(dObj) {
+    let sum = 0;
+    let count = 0;
+    let totalOpen = 0;
+    let totalOpenEntered = 0;
+
+    SESSIONS.forEach(s => {
+      const st = calcSessionStats(dObj, s.id);
+      sum += st.sum;
+      count += st.entered;
+      totalOpen += st.countOpen;
+      totalOpenEntered += st.openEntered;
+    });
+
+    return { sum, count, totalOpen, totalOpenEntered };
+  }
+
+  function syncAutoReviewRule(dObj) {
+    const ds = daySum(dObj);
+    if (ds.totalOpen > 0 && ds.totalOpenEntered >= ds.totalOpen) {
+      dObj.rules.review = true;
+    }
+  }
+
+  function dayStatus(dObj) {
+    if (dObj.bad) return "bad";
+    const done = RULES.filter(r => dObj.rules[r.id]).length;
+    if (done === RULES.length) return "ok";
+    if (done > 0) return "warn";
+    return "empty";
+  }
+
+  function signed(n) {
+    return n > 0 ? `+${n}` : `${n}`;
+  }
+
+  function toggleRule(id) {
+    const cur = data.days[data.day];
+    cur.bad = false;
+    cur.rules[id] = !cur.rules[id];
+    if (id === "morning" && cur.rules.morning && !cur.morningAt) {
+      cur.morningAt = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+    persistData();
+    renderAll();
+  }
+
+  function updateConfig() {
+    const t = Number(document.getElementById("cfgTarget").value);
+    const sl = Number(document.getElementById("cfgStop").value);
+    data.target = isNaN(t) ? 100 : t;
+    data.stopLoss = isNaN(sl) ? 500 : Math.abs(sl);
+    persistData();
+    renderSessions();
+  }
+
+  function setSubShiftVal(sessionId, subIdx, val) {
+    const cur = data.days[data.day];
+    cur.sessions[sessionId][subIdx] = val === "" ? "" : String(val);
+    syncAutoReviewRule(cur);
+    persistData();
+    renderRulesList();
+    renderSessions();
+    renderMapAndKpi();
+  }
+
+  function quickSubShift(sessionId, subIdx, mode) {
+    const t = Number(data.target) || 100;
+    const curRaw = data.days[data.day].sessions[sessionId][subIdx];
+    const curNum = curRaw === "" || isNaN(Number(curRaw)) ? 0 : Number(curRaw);
+
+    if (mode === "target") setSubShiftVal(sessionId, subIdx, t);
+    else if (mode === "zero") setSubShiftVal(sessionId, subIdx, 0);
+    else if (mode === "flip") setSubShiftVal(sessionId, subIdx, -curNum);
+  }
+
+  function updateNote() {
+    data.days[data.day].note = document.getElementById("dayNoteInput").value;
+    persistData();
+  }
+
+  function flagBadDay() {
+    data.days[data.day].bad = true;
+    persistData();
+    renderAll();
+  }
+
+  function resetSelectedDay() {
+    data.days[data.day] = {
+      rules: {},
+      sessions: emptyDaySessions(),
+      note: "",
+      bad: false,
+      morningAt: ""
+    };
+    persistData();
+    renderAll();
+  }
+
+  function stepDay(delta) {
+    const next = Math.min(21, Math.max(1, data.day + delta));
+    data.day = next;
+    persistData();
+    renderAll();
+  }
+
+  function pickDay(d) {
+    data.day = d;
+    persistData();
+    renderAll();
+  }
+
+  function newCycle() {
+    if (!confirm("Bắt đầu chu kỳ 21 ngày mới từ Ngày 1? (Giữ nguyên Target/Chốt âm, số ca nhỏ & bài đọc)")) return;
+    const nextCycle = (data.cycle || 1) + 1;
+    const t = data.target;
+    const sl = data.stopLoss;
+    const sr = data.speechRate;
+    const hs = data.hideScores;
+    const scounts = JSON.parse(JSON.stringify(data.shiftCounts));
+    const schants = JSON.parse(JSON.stringify(data.sessionChants));
+    data = freshData();
+    data.cycle = nextCycle;
+    data.target = t;
+    data.stopLoss = sl;
+    data.speechRate = sr;
+    data.hideScores = hs;
+    data.shiftCounts = scounts;
+    data.sessionChants = schants;
+    persistData();
+    resetClock();
+    renderAll();
+  }
+
+  function toggleDrawer(id) {
+    const el = document.getElementById(id);
+    const open = el.style.display === "block";
+    document.getElementById("backupDrawer").style.display = "none";
+    document.getElementById("profileDrawer").style.display = "none";
+    el.style.display = open ? "none" : "block";
+    if (!open && id === "backupDrawer") exportJson();
+  }
+
+  function exportJson() {
+    document.getElementById("jsonBox").value = JSON.stringify({
+      profile: profileKey,
+      exportedAt: new Date().toISOString(),
+      payload: data
+    });
+  }
+
+  function importJson() {
+    const raw = document.getElementById("jsonBox").value.trim();
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      data = cleanData(parsed.payload || parsed);
+      persistData();
+      renderAll();
+      alert("Đã khôi phục chuỗi 21 ngày!");
+    } catch (e) {
+      alert("Mã JSON không hợp lệ.");
+    }
+  }
+
+  function copyReport() {
+    let okDays = 0, morningDays = 0, badDays = 0, total21 = 0;
+    const lines = [`BÁO CÁO KỶ LUẬT 21 NGÀY [${profileKey}] - Chu kỳ #${data.cycle} (Target/ca: +${data.target}, Chốt âm: -${data.stopLoss})`];
+
+    for (let d = 1; d <= 21; d++) {
+      const item = data.days[d];
+      const st = dayStatus(item);
+      const sm = daySum(item);
+      if (sm.count > 0) total21 += sm.sum;
+      if (st === "ok") okDays++;
+      if (st === "bad") badDays++;
+      if (item.rules.morning) morningDays++;
+
+      if (st !== "empty" || item.note || sm.count > 0) {
+        const stTxt = st === "ok" ? "ĐẠT" : st === "warn" ? "THIẾU NHỊP" : st === "bad" ? "PHẠM QUY" : "-";
+        const mStat = calcSessionStats(item, "morning");
+        const nStat = calcSessionStats(item, "noon");
+        const eStat = calcSessionStats(item, "evening");
+        const detailTxt = sm.count > 0
+          ? `| Sáng:${signed(mStat.sum)} Trưa:${signed(nStat.sum)} Tối:${signed(eStat.sum)} = ${signed(sm.sum)}`
+          : "";
+        lines.push(`Ngày ${d}: [${stTxt}] ${detailTxt} ${item.note ? "(" + item.note + ")" : ""}`.trim());
+      }
+    }
+
+    lines.splice(1, 0, `Chuẩn: ${okDays}/21 | Sáng kinh: ${morningDays}/21 | Phạm quy: ${badDays} | Tổng 21 ngày: ${signed(total21)}`);
+    const out = lines.join("\n");
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(out).then(() => alert("Đã sao chép báo cáo!"));
+    } else {
+      alert(out);
+    }
+  }
+
+  function renderRulesList() {
+    const cur = data.days[data.day];
+    const list = document.getElementById("rulesList");
+    list.innerHTML = "";
+    RULES.forEach(r => {
+      const checked = Boolean(cur.rules[r.id]);
+      const row = document.createElement("div");
+      row.className = "rule-item" + (checked ? " done" : "");
+      row.onclick = () => toggleRule(r.id);
+      row.innerHTML = `
+        <input type="checkbox" ${checked ? "checked" : ""} onclick="event.stopPropagation(); toggleRule('${r.id}')">
+        <div>
+          <span class="rule-name">${r.name}</span>
+          <span class="rule-desc">${r.desc}</span>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+  }
+
+  function renderSessions() {
+    const cur = data.days[data.day];
+    const target = Number(data.target) || 100;
+    const sl = Math.abs(Number(data.stopLoss) || 500);
+
+    document.getElementById("shiftDayNo").textContent = data.day;
+    document.getElementById("sumDayNo").textContent = data.day;
+    document.getElementById("globalRateSelect").value = String(data.speechRate || 0.95);
+
+    if (document.activeElement !== document.getElementById("cfgTarget")) {
+      document.getElementById("cfgTarget").value = target;
+    }
+    if (document.activeElement !== document.getElementById("cfgStop")) {
+      document.getElementById("cfgStop").value = sl;
+    }
+
+    const wrap = document.getElementById("sessionsContainer");
+    wrap.innerHTML = "";
+
+    SESSIONS.forEach(s => {
+      const countOpen = getActiveSubShiftCount(s.id);
+      const arr = cur.sessions[s.id] || ["", "", "", "", ""];
+      const sStats = calcSessionStats(cur, s.id);
+      const sessionGoal = target * countOpen;
+
+      let subRowsHtml = "";
+      for (let i = 0; i < countOpen; i++) {
+        const raw = arr[i];
+        let tagClass = "shift-tag";
+        let tagText = "Chưa nhập";
+        let alertText = `Target: +${target} • Chốt âm: -${sl}`;
+
+        if (raw !== "" && raw !== null && !isNaN(Number(raw))) {
+          const val = Number(raw);
+          if (val >= target) {
+            tagClass += " ok";
+            tagText = "Đạt Target";
+            alertText = "Đã đạt target ca nhỏ — dừng giữ nhịp";
+          } else if (val <= -sl) {
+            tagClass += " bad";
+            tagText = "Chạm chốt âm";
+            alertText = "Đã chạm chốt âm — ngưng vào tiếp";
+          } else if (val < 0) {
+            tagClass += " bad";
+            tagText = "Đang âm";
+            alertText = `Còn dư địa chốt âm: ${sl + val}`;
+          } else {
+            tagClass += " warn";
+            tagText = "Dưới Target";
+            alertText = `Còn thiếu so với target ca: +${target - val}`;
+          }
+        }
+
+        subRowsHtml += `
+          <div class="sub-shift-row">
+            <div class="sub-shift-top">
+              <div class="sub-shift-lbl">Ca ${i + 1}</div>
+              <input type="number" class="shift-num" value="${raw ?? ""}" placeholder="VD: ${target} hoặc -80" oninput="setSubShiftVal('${s.id}', ${i}, this.value)">
+              <div class="${tagClass}">${tagText}</div>
+            </div>
+            <div class="shift-quick">
+              <span class="shift-alert">${alertText}</span>
+              <div class="shift-btns">
+                <button type="button" class="btn-soft btn-xs" onclick="quickSubShift('${s.id}', ${i}, 'target')">+${target}</button>
+                <button type="button" class="btn-soft btn-xs" onclick="quickSubShift('${s.id}', ${i}, 'zero')">0</button>
+                <button type="button" class="btn-soft btn-xs" onclick="quickSubShift('${s.id}', ${i}, 'flip')">+/-</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const subSumColor = sStats.sum > 0 ? "#15803d" : sStats.sum < 0 ? "#b91c1c" : "var(--ink)";
+
+      const sc = data.sessionChants[s.id];
+      const chantRawText = getSessionChantText(s.id);
+      const lines = getSessionChantLines(s.id);
+      const isReadingThis = activeSpeakingSession === s.id;
+      const isEditingThis = editingSessionId === s.id;
+
+      const optionsHtml = Object.entries(CHANT_LIBRARY)
+        .map(([k, v]) => `<option value="${k}" ${sc.mode === k ? "selected" : ""}>${v.label}</option>`)
+        .join("") + `<option value="custom" ${sc.mode === "custom" ? "selected" : ""}>Bài riêng của tôi</option>`;
+
+      const karaHtml = lines.map((ln, idxLine) => {
+        let cls = "kara-line";
+        if (isReadingThis && idxLine === activeKaraLineIdx) cls += " active";
+        else if (isReadingThis && idxLine < activeKaraLineIdx) cls += " spoken";
+        return `<div class="${cls}" onclick="speakSessionChant('${s.id}', ${idxLine})" title="Chạm để đọc từ dòng này">${escapeHtml(ln)}</div>`;
+      }).join("");
+
+      const countOptionsHtml = [1, 2, 3, 4, 5]
+        .map(n => `<option value="${n}" ${countOpen === n ? "selected" : ""}>${n} ca</option>`)
+        .join("");
+
+      const card = document.createElement("div");
+      card.className = "session-card";
+      card.innerHTML = `
+        <div class="session-head">
+          <div class="session-title">
+            <strong>${s.name}</strong>
+            <span>${s.sub}</span>
+          </div>
+          <div class="session-count-wrap session-score-part">
+            <span>Số ca:</span>
+            <select onchange="changeSessionShiftCount('${s.id}', this.value)">${countOptionsHtml}</select>
+          </div>
+        </div>
+
+        <div class="session-score-part">
+          ${subRowsHtml}
+          <div class="session-subtotal">
+            <span>Tổng ${s.name} (${sStats.openEntered}/${countOpen} ca):</span>
+            <span style="color:${subSumColor};">${signed(sStats.sum)} / Mục tiêu ${sessionGoal}</span>
+          </div>
+        </div>
+
+        <div class="shift-chant-box">
+          <div class="shift-chant-controls">
+            <select onchange="changeSessionChantMode('${s.id}', this.value)">${optionsHtml}</select>
+            <button type="button" class="btn-speak btn-xs" onclick="speakSessionChant('${s.id}', 0)">${isReadingThis ? "■ Dừng loa" : "🔊 Karaoke"}</button>
+            <button type="button" class="btn-soft btn-xs" onclick="toggleSessionChantEdit('${s.id}')">Sửa bài</button>
+          </div>
+          <div class="kara-box" id="karaBox_${s.id}">${karaHtml}</div>
+          <div class="shift-chant-edit" id="scEdit_${s.id}" style="display:${isEditingThis ? "block" : "none"};">
+            <textarea id="scEditArea_${s.id}">${escapeHtml(chantRawText)}</textarea>
+            <button type="button" class="btn-primary btn-xs" onclick="saveSessionCustomChant('${s.id}')">Lưu bài cho ${s.name}</button>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(card);
+    });
+
+    const ds = daySum(cur);
+    const dayGoal = target * (ds.totalOpen > 0 ? ds.totalOpen : 9);
+    const sumEl = document.getElementById("sumDayVal");
+    sumEl.textContent = `${signed(ds.sum)} / Mục tiêu ${dayGoal}`;
+    sumEl.style.color = ds.sum > 0 ? "#15803d" : ds.sum < 0 ? "#b91c1c" : "#0f172a";
+    renderScoreVisibility();
+  }
+
+  function renderMapAndKpi() {
+    const weeksWrap = document.getElementById("weeksContainer");
+    weeksWrap.innerHTML = "";
+
+    let okDays = 0;
+    let morningDays = 0;
+    let streak = 0;
+    let runStreak = 0;
+    let total21 = 0;
+
+    for (let w = 0; w < 3; w++) {
+      const startD = w * 7 + 1;
+      const endD = startD + 6;
+      let weekOk = 0;
+
+      const row = document.createElement("div");
+      row.className = "week-row";
+
+      for (let d = startD; d <= endD; d++) {
+        const item = data.days[d];
+        const st = dayStatus(item);
+        const sm = daySum(item);
+        if (sm.count > 0) total21 += sm.sum;
+        if (item.rules.morning) morningDays++;
+        if (st === "ok") {
+          okDays++;
+          weekOk++;
+          runStreak++;
+          if (runStreak > streak) streak = runStreak;
+        } else {
+          runStreak = 0;
+        }
+
+        const cell = document.createElement("div");
+        cell.className = `cell ${st === "empty" ? "" : st} ${d === data.day ? "selected" : ""}`.trim();
+        let sub = "";
+        if (sm.count > 0) sub = signed(sm.sum);
+        else if (st === "ok") sub = "Đạt";
+        else if (st === "warn") sub = "1/2";
+        else if (st === "bad") sub = "Lệch";
+
+        cell.innerHTML = `${d}<small>${sub}</small>`;
+        cell.onclick = () => pickDay(d);
+        row.appendChild(cell);
+      }
+
+      const block = document.createElement("div");
+      block.className = "week-block";
+      block.innerHTML = `<div class="week-title"><span>Tuần ${w + 1} (Ngày ${startD}–${endD})</span><span>Chuẩn: ${weekOk}/7</span></div>`;
+      block.appendChild(row);
+      weeksWrap.appendChild(block);
+    }
+
+    document.getElementById("kpiDone").textContent = `${okDays}/21`;
+    document.getElementById("kpiStreak").textContent = `${streak}`;
+    document.getElementById("kpiMorning").textContent = `${morningDays}`;
+    const kpiSum = document.getElementById("kpiSum");
+    kpiSum.textContent = signed(total21);
+    kpiSum.className = "kpi-num" + (total21 > 0 ? " pos" : total21 < 0 ? " neg" : "");
+    document.getElementById("meterFill").style.width = `${Math.round((okDays / 21) * 100)}%`;
+  }
+
+  function renderAll() {
+    document.getElementById("profileInput").value = profileKey;
+    document.getElementById("modeSelect").value = saveMode;
+    document.getElementById("cycleBadge").textContent = `Chu kỳ #${data.cycle || 1}`;
+
+    const cur = data.days[data.day];
+    document.getElementById("dayHeading").textContent = `Ngày ${data.day} / 21`;
+    document.getElementById("daySub").textContent = cur.morningAt
+      ? `Sáng tĩnh tâm lúc ${cur.morningAt}`
+      : "Chưa ghi nhận giờ đọc kinh sáng";
+
+    renderRulesList();
+
+    if (document.activeElement !== document.getElementById("dayNoteInput")) {
+      document.getElementById("dayNoteInput").value = cur.note || "";
+    }
+
+    renderSessions();
+    renderMapAndKpi();
+  }
+
+  setInterval(() => {
+    mantraIdx = (mantraIdx + 1) % MANTRAS.length;
+    document.getElementById("mantraBox").textContent = `"${MANTRAS[mantraIdx]}"`;
+  }, 15000);
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => pickVietnameseVoice();
+  }
+
+  try {
+    window.Telegram?.WebApp?.ready?.();
+  } catch (e) {}
+
+  applySavedTheme();
+  initProfile();
+  data = loadData();
+  setEnvText();
+  renderClock();
+  renderAll();
+  pullTgCloud();
+</script>
+</body>
+</html>
